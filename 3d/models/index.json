@@ -1,0 +1,335 @@
+[
+  {
+    "id": "loveli-deodorant",
+    "name": "Deodorant",
+    "category": "loveli",
+    "size": "75 ml",
+    "dimensions": [
+      0.0444,
+      0.0999,
+      0.0445
+    ],
+    "file": "loveli-deodorant.glb",
+    "movement": "Dop eraf",
+    "parts": [
+      "capPivot"
+    ]
+  },
+  {
+    "id": "loveli-shampoo",
+    "name": "Shampoo",
+    "category": "loveli",
+    "size": "200 ml",
+    "dimensions": [
+      0.051,
+      0.1598,
+      0.0511
+    ],
+    "file": "loveli-shampoo.glb",
+    "movement": "Klepje open",
+    "parts": [
+      "capHinge"
+    ]
+  },
+  {
+    "id": "loveli-men-shampoo",
+    "name": "Loveli.men shampoo",
+    "category": "loveli",
+    "size": "200 ml",
+    "dimensions": [
+      0.051,
+      0.1598,
+      0.0511
+    ],
+    "file": "loveli-men-shampoo.glb",
+    "movement": "Klepje open",
+    "parts": [
+      "capHinge"
+    ]
+  },
+  {
+    "id": "loveli-conditioner",
+    "name": "Conditioner",
+    "category": "loveli",
+    "size": "200 ml",
+    "dimensions": [
+      0.0581,
+      0.1767,
+      0.0411
+    ],
+    "file": "loveli-conditioner.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "loveli-leave-in",
+    "name": "Leave-in conditioner",
+    "category": "loveli",
+    "size": "100 ml",
+    "dimensions": [
+      0.0478,
+      0.1377,
+      0.0337
+    ],
+    "file": "loveli-leave-in.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "loveli-hair-oil",
+    "name": "Haarolie",
+    "category": "loveli",
+    "size": "30 ml",
+    "dimensions": [
+      0.0316,
+      0.1013,
+      0.0317
+    ],
+    "file": "loveli-hair-oil.glb",
+    "movement": "Pipet eruit",
+    "parts": [
+      "dropper"
+    ]
+  },
+  {
+    "id": "loveli-dry-shampoo",
+    "name": "Droogshampoo",
+    "category": "loveli",
+    "size": "40 g",
+    "dimensions": [
+      0.0476,
+      0.0872,
+      0.0476
+    ],
+    "file": "loveli-dry-shampoo.glb",
+    "movement": "Dop eraf",
+    "parts": [
+      "capPivot"
+    ]
+  },
+  {
+    "id": "loveli-lip-balm",
+    "name": "Lippenbalsem",
+    "category": "loveli",
+    "size": "10 ml",
+    "dimensions": [
+      0.0394,
+      0.0214,
+      0.0394
+    ],
+    "file": "loveli-lip-balm.glb",
+    "movement": "Deksel eraf",
+    "parts": [
+      "lidPivot"
+    ]
+  },
+  {
+    "id": "loveli-face-mist",
+    "name": "Face mist",
+    "category": "loveli",
+    "size": "100 ml",
+    "dimensions": [
+      0.037,
+      0.1335,
+      0.0372
+    ],
+    "file": "loveli-face-mist.glb",
+    "movement": "Kapje eraf",
+    "parts": [
+      "overcapPivot"
+    ]
+  },
+  {
+    "id": "salon-schaar",
+    "name": "Kappersschaar",
+    "category": "salon",
+    "size": "6 inch",
+    "dimensions": [
+      0.0559,
+      0.1727,
+      0.0069
+    ],
+    "file": "salon-schaar.glb",
+    "movement": "Open",
+    "parts": [
+      "bladeA",
+      "bladeB"
+    ]
+  },
+  {
+    "id": "salon-kam",
+    "name": "Knipkam",
+    "category": "salon",
+    "size": "18 cm",
+    "dimensions": [
+      0.18,
+      0.0251,
+      0.0037
+    ],
+    "file": "salon-kam.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "salon-ronde-borstel",
+    "name": "Ronde borstel",
+    "category": "salon",
+    "size": "23 cm",
+    "dimensions": [
+      0.0546,
+      0.229,
+      0.0546
+    ],
+    "file": "salon-ronde-borstel.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "salon-paddle-borstel",
+    "name": "Paddle-borstel",
+    "category": "salon",
+    "size": "24 cm",
+    "dimensions": [
+      0.0825,
+      0.2447,
+      0.0284
+    ],
+    "file": "salon-paddle-borstel.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "salon-fohn",
+    "name": "Föhn",
+    "category": "salon",
+    "size": "23 cm",
+    "dimensions": [
+      0.2311,
+      0.2394,
+      0.082
+    ],
+    "file": "salon-fohn.glb",
+    "movement": null,
+    "parts": [
+      "body",
+      "handle"
+    ]
+  },
+  {
+    "id": "salon-stijltang",
+    "name": "Stijltang",
+    "category": "salon",
+    "size": "27 cm",
+    "dimensions": [
+      0.0732,
+      0.3573,
+      0.037
+    ],
+    "file": "salon-stijltang.glb",
+    "movement": "Open",
+    "parts": [
+      "armFrontHinge",
+      "armFront",
+      "armBackHinge",
+      "armBack"
+    ]
+  },
+  {
+    "id": "salon-tondeuse",
+    "name": "Tondeuse",
+    "category": "salon",
+    "size": "17 cm",
+    "dimensions": [
+      0.048,
+      0.168,
+      0.0372
+    ],
+    "file": "salon-tondeuse.glb",
+    "movement": null,
+    "parts": []
+  },
+  {
+    "id": "salon-spuitfles",
+    "name": "Waterverstuiver",
+    "category": "salon",
+    "size": "300 ml",
+    "dimensions": [
+      0.058,
+      0.204,
+      0.087
+    ],
+    "file": "salon-spuitfles.glb",
+    "movement": "Trekker in",
+    "parts": [
+      "trigger"
+    ]
+  },
+  {
+    "id": "salon-handspiegel",
+    "name": "Handspiegel",
+    "category": "salon",
+    "size": "25 cm",
+    "dimensions": [
+      0.164,
+      0.268,
+      0.0198
+    ],
+    "file": "salon-handspiegel.glb",
+    "movement": null,
+    "parts": [
+      "head"
+    ]
+  },
+  {
+    "id": "salon-verfkom",
+    "name": "Verfkom met kwast",
+    "category": "salon",
+    "size": "Ø 14 cm",
+    "dimensions": [
+      0.167,
+      0.1979,
+      0.1616
+    ],
+    "file": "salon-verfkom.glb",
+    "movement": "Kwast eruit",
+    "parts": [
+      "brush"
+    ]
+  },
+  {
+    "id": "salon-sectieklem",
+    "name": "Sectieklem",
+    "category": "salon",
+    "size": "12 cm",
+    "dimensions": [
+      0.1215,
+      0.034,
+      0.016
+    ],
+    "file": "salon-sectieklem.glb",
+    "movement": "Open",
+    "parts": [
+      "jawTopHinge",
+      "jawTop",
+      "jawBottomHinge",
+      "jawBottom"
+    ]
+  },
+  {
+    "id": "salon-kappersstoel",
+    "name": "Kappersstoel",
+    "category": "salon",
+    "size": "95 cm",
+    "dimensions": [
+      0.646,
+      1.1019,
+      0.758
+    ],
+    "file": "salon-kappersstoel.glb",
+    "movement": "Omhoog en draaien",
+    "parts": [
+      "seat",
+      "backrest"
+    ]
+  }
+]

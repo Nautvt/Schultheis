@@ -42,6 +42,11 @@ npm i --no-save three@0.186.1 esbuild
 npx esbuild src/deo3d.js --bundle --minify --format=iife --global-name=SchultheisDeo --loader:.png=dataurl --outfile=deo3d.js
 ```
 
+## 3D-bibliotheek
+
+In `3d/` staan modellen voor overgangen en animaties: Loveli-producten en kappersspullen, in three.js en
+als GLB. Bekijk ze in `3d/index.html` (op de site: `/3d/`); uitleg in `3d/README.md`.
+
 ## Bronnen
 
 - **Logo:** het bestaande logo van schultheis.nl, alleen omgekleurd voor een witte achtergrond. De koppen

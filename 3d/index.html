@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D-bibliotheek · Schultheis Coiffures</title>
+  <meta name="description" content="3D-modellen voor de Schultheis-site: Loveli-producten en kappersspullen, in three.js en als GLB.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #141414; --ink-2: #3b3b3b; --muted: #777674; --soft: #f4f3f0; --line: #e3e1dc; --moss: #46512f;
+      --f-head: 'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif;
+      --f-body: 'Open Sans', system-ui, -apple-system, sans-serif;
+      --gut: clamp(20px, 4.5vw, 64px); --max: 1320px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; font-weight: 400; }
+    p { margin: 0 0 1em; }
+    .wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* de gedeelde 3D-laag: boven de achtergronden, onder de tekst */
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+    .top, .hero-copy, .filters, .card-meta, .card-actions, footer { position: relative; z-index: 2; }
+
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+    .top img { height: 22px; width: auto; display: block; }
+    .top a { text-decoration: none; font-size: 14px; }
+
+    .hero { display: grid; gap: 8px; padding-top: 12px; padding-bottom: 48px; }
+    .hero-stage { height: min(70vw, 460px); }
+    .cap { font: 600 12px/1.4 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .hero h1 { font: 400 clamp(64px, 11vw, 150px)/.86 var(--f-head); letter-spacing: .005em; margin-bottom: 22px; }
+    .hero-copy p { max-width: 34em; color: var(--ink-2); }
+    .hero-copy .small { font-size: 14px; color: var(--muted); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 28px; border-top: 1px solid var(--ink); }
+    .filters h2 { font: 400 40px/1 var(--f-head); margin: 18px auto 0 0; flex-basis: 100%; }
+    @media (min-width: 720px) { .filters h2 { flex-basis: auto; } }
+    .filters button {
+      margin-top: 18px; border: 1px solid var(--line); background: #fff; padding: 10px 16px; font: 600 13px/1 var(--f-body);
+      letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s;
+    }
+    .filters button:hover { border-color: var(--ink); }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 14px; padding-bottom: 96px; }
+    .card[hidden] { display: none; }
+    .card-stage {
+      display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; padding: 0; cursor: zoom-in;
+      background: var(--soft); position: relative;
+    }
+    .card-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    .card-meta { padding-top: 12px; }
+    .card-meta h3 { font: 400 26px/1 var(--f-head); letter-spacing: .01em; margin-bottom: 4px; }
+    .card-meta p { font-size: 13px; color: var(--muted); margin: 0; }
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .card-glb {
+      font: 600 12px/1 var(--f-body); letter-spacing: .08em; text-decoration: none; padding: 8px 12px; border: 1px solid var(--ink);
+      transition: background-color .2s, color .2s;
+    }
+    .card-glb:hover { background: var(--ink); color: #fff; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-size: 14px; color: var(--muted); }
+    footer code { font-size: 13px; color: var(--ink); }
+
+    /* viewer */
+    .viewer { position: fixed; inset: 0; z-index: 10; background: rgba(255,255,255,.96); display: grid; grid-template-rows: 1fr auto; }
+    .viewer[hidden] { display: none; }
+    .viewer-stage { position: relative; min-height: 0; background: var(--soft); }
+    .viewer-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    .viewer-panel { padding: 22px var(--gut) 28px; max-height: 46vh; overflow: auto; background: #fff; border-top: 1px solid var(--line); }
+    .viewer-panel h2 { font: 400 48px/1 var(--f-head); margin-bottom: 6px; }
+    .viewer-panel p { color: var(--ink-2); font-size: 14px; }
+    .pose { display: grid; gap: 8px; margin: 18px 0; font: 600 12px/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .pose[hidden] { display: none; }
+    .pose input { width: 100%; accent-color: var(--moss); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--ink); color: #fff;
+      border: 1px solid var(--ink); font: 600 14px/1 var(--f-body); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s;
+    }
+    .btn:hover { background: #fff; color: var(--ink); }
+    .btn--line { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn--line:hover { border-color: var(--ink); }
+    .viewer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
+    .viewer pre { background: var(--soft); padding: 14px 16px; overflow: auto; font-size: 12.5px; line-height: 1.55; margin: 0 0 12px; }
+    .viewer .small { font-size: 12.5px; color: var(--muted); }
+    .viewer-close { position: absolute; top: 16px; right: 16px; z-index: 2; }
+    body.viewer-open { overflow: hidden; }
+    .no-webgl .hero-stage::after { content: 'Je browser kan geen 3D tonen. De GLB-bestanden kun je wel downloaden.'; display: block; padding: 24px; color: var(--muted); }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
+    }
+    @media (min-width: 960px) {
+      .hero { grid-template-columns: 1fr 1.25fr; align-items: center; min-height: calc(100vh - 76px); padding-bottom: 24px; }
+      .hero-stage { height: min(78vh, 680px); }
+      .grid { grid-template-columns: repeat(4, 1fr); }
+      .viewer { grid-template-columns: 1fr 420px; grid-template-rows: 1fr; }
+      .viewer-panel { max-height: none; border-top: 0; border-left: 1px solid var(--line); padding: 72px 36px 36px; }
+    }
+    @media (min-width: 1280px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="wrap top">
+    <a href="../"><img src="../img/logo-schultheis.png" alt="Schultheis Coiffures, naar de site" width="940" height="111"></a>
+    <a href="#modellen">Naar de modellen</a>
+  </header>
+
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="cap">Schultheis Coiffures · 3D</p>
+      <h1>3D-<br>bibliotheek</h1>
+      <p>Modellen voor overgangen en animaties op de site: Loveli-producten en kappersspullen, van deodorant tot kappersstoel. Alles is in code gemodelleerd met three.js, op ware grootte en met dezelfde materialen, zodat ze naast elkaar als één familie ogen.</p>
+      <p>Doppen, deksels, de schaar, de stijltang en de stoel kunnen bewegen. Scroll hier naar beneden en je ziet ze uit elkaar gaan.</p>
+      <p class="small">Elk model is ook te downloaden als GLB, voor Blender, Spline of een andere 3D-tool.</p>
+    </div>
+    <div class="hero-stage" id="hero-stage"></div>
+  </section>
+
+  <main class="wrap" id="modellen">
+    <div class="filters" role="group" aria-label="Filter op soort">
+      <h2>Modellen</h2>
+      <button type="button" data-cat="all" aria-pressed="true">Alles</button>
+      <button type="button" data-cat="loveli" aria-pressed="false">Loveli</button>
+      <button type="button" data-cat="salon" aria-pressed="false">Salon</button>
+    </div>
+    <section class="grid" id="grid" aria-label="Alle modellen"></section>
+  </main>
+
+  <footer class="wrap">
+    <p>De bron staat in <code>3d/src/</code>, de GLB-bestanden in <code>3d/models/</code>. Zie <code>3d/README.md</code> voor gebruik in de site.</p>
+  </footer>
+
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-stage"><canvas id="viewer-canvas"></canvas></div>
+    <aside class="viewer-panel">
+      <button class="btn btn--line viewer-close" type="button">Sluiten</button>
+      <p class="cap" id="viewer-cat"></p>
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-size"></p>
+      <label class="pose" id="viewer-pose"><span id="pose-label"></span><input id="pose-range" type="range" min="0" max="1" step="0.001" value="0"></label>
+      <div class="viewer-actions"><a class="btn" id="viewer-glb" download>Download GLB</a></div>
+      <pre><code id="viewer-code"></code></pre>
+      <p class="small">Onderdelen in het model: <span id="viewer-parts"></span></p>
+    </aside>
+  </div>
+
+  <script src="library.js" defer></script>
+</body>
+</html>
